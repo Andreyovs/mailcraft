@@ -133,9 +133,17 @@
              scheme is the reverse of a domain the project owns and the host is the registered one
              (Entra takes only the `//` form); the whole address is checked in the app
              and again by the Rust side, to the letter. Nothing else is registered for it. -->
+        <!-- The provider's redirect comes back through a browser, which cannot request a
+             signature-level permission: `normal` is granted to every installed app, so the
+             redirect still opens the activity while the component declares its gate. -->
+        <permission
+            android:name="work.mailcraft.android.OAUTH2_REDIRECT"
+            android:protectionLevel="normal" />
+
         <activity
             android:name=".RedirectActivity"
             android:exported="true"
+            android:permission="work.mailcraft.android.OAUTH2_REDIRECT"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
